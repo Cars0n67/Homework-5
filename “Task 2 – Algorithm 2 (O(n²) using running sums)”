@@ -1,0 +1,21 @@
+def max_subarray_n2(array):
+    """
+    Algorithm 2: O(n^2)
+    Uses two nested loops and a running sum to avoid
+    recomputing subarray sums from scratch.
+    """
+
+    n = len(array)
+    best = 0  # we allow empty subarray, so minimum max sum is 0
+
+    # Fix the starting index 'a'
+    for a in range(n):
+        current_sum = 0
+
+        # Extend the subarray from a to b
+        for b in range(a, n):
+            current_sum += array[b]      # reuse previous sum
+            if current_sum > best:
+                best = current_sum       # update best max-sum seen
+
+    return best
